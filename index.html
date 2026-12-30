@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173a50">
+  <meta name="description" content="A fictional cafe point of sale and shift-management demo by Best Jeff Ever Creatives.">
+  <title>Bluebird Café — Shift Desk</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="bird" aria-hidden="true">✦</span><div><div class="brandname">bluebird<span>.</span></div><small>CAFÉ OPERATIONS / SHIFT DESK</small></div></div>
+  <div class="header-right"><span class="demo-pill">DEMO WORKSPACE</span><span class="status" id="shiftStatus">No shift open</span></div>
+</header>
+<main class="shell">
+  <aside class="rail" aria-label="Sections">
+    <span class="rail-label">WORKSPACE</span>
+    <button class="nav active" data-view="desk" aria-current="page">◈ <span>Order desk</span></button>
+    <button class="nav" data-view="inventory">▤ <span>Inventory</span></button>
+    <button class="nav" data-view="reports">▥ <span>Shift reports</span></button>
+    <div class="rail-note"><strong>Training mode</strong><p>All information is fictional and stored in this browser only. No real payment processing.</p></div>
+    <button class="quiet" id="resetDemo">Reset demo data</button>
+  </aside>
+  <div class="workspace">
+    <div class="hero"><div><span class="eyebrow">THE DAILY GRIND · STAFF VIEW</span><h1 id="heading">Good day, barista.</h1><p id="subtitle">Open a shift, take an order, and keep the café moving.</p></div><div class="date-card" id="today"></div></div>
+    <section class="shift-bar" aria-label="Shift controls">
+      <div><strong id="shiftTitle">Ready when you are.</strong><div class="muted" id="shiftDetail">Open an opening or closing shift to begin.</div></div>
+      <div class="shift-actions"><label class="sr-only" for="shiftLabel">Shift</label><select id="shiftLabel"><option>Opening</option><option>Closing</option></select><button class="primary" id="shiftButton">Open shift</button></div>
+    </section>
+    <section id="desk" class="view">
+      <div class="grid-two">
+        <section class="card menu"><div class="section-head"><div><span class="eyebrow">01 / MENU</span><h2>Take an order</h2></div><span class="muted">Sample prices · PHP</span></div>
+          <div class="filters" id="filters" aria-label="Menu categories"></div><div class="menu-grid" id="menuGrid"></div></section>
+        <section class="card cart"><span class="eyebrow">02 / ORDER</span><h2>Current order</h2><div id="cartItems" class="cart-list"></div>
+          <label class="check"><input type="checkbox" id="member"> Apply demo member discount (15%)</label>
+          <div class="totals"><div><span>Subtotal</span><strong id="subtotal">₱0</strong></div><div><span>Discount</span><strong id="discount">₱0</strong></div><div class="grand"><span>Total</span><strong id="total">₱0</strong></div></div>
+          <label for="payment">Payment method (demo)</label><select id="payment"><option>Cash</option><option>Card</option><option>E-wallet</option></select>
+          <button class="primary wide" id="checkout">Record paid order</button><p class="micro">Recording only; no actual money is moved.</p>
+        </section>
+      </div>
+    </section>
+    <section id="inventory" class="view" hidden>
+      <section class="card"><div class="section-head"><div><span class="eyebrow">03 / INVENTORY</span><h2>Servings in stock</h2></div><span class="muted">Sample stock only</span></div><div class="table-wrap"><table><thead><tr><th>Menu item</th><th>Category</th><th>Available</th><th>Restock</th></tr></thead><tbody id="stockRows"></tbody></table></div><h3>Recent movements</h3><ul class="history" id="movements"></ul></section>
+    </section>
+    <section id="reports" class="view" hidden>
+      <div class="metrics" id="metrics"></div>
+      <section class="card report"><div class="section-head"><div><span class="eyebrow">04 / REPORTS</span><h2>Orders and payment totals</h2></div><label for="reportScope" class="sr-only">Report scope</label><select id="reportScope"></select></div><div class="payment-grid" id="paymentGrid"></div><div class="table-wrap"><table><thead><tr><th>Order</th><th>Recorded</th><th>Payment</th><th>Total</th></tr></thead><tbody id="orderRows"></tbody></table></div><h3>Shift history</h3><ul class="history" id="shiftHistory"></ul></section>
+    </section>
+    <div id="notice" role="status" aria-live="polite" class="notice"></div>
+    <footer>Design & development sample by Best Jeff Ever Creatives · Fictional café · Browser-local only.</footer>
+  </div>
+</main>
+</body></html>
